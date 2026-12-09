@@ -813,10 +813,18 @@ class TuyaBLEDevice:
                             self._notification_handler,
                             bluez={"use_start_notify": True},
                         )
-                    except Exception:  # [BLEAK_EXCEPTIONS, BleakNotFoundError]:
-                        self._client = None
+                    except Exception:
                         _LOGGER.error("%s: starting notifications failed",
                                       self.address, exc_info=True)
+                        if self.product_id == "s6amdvmm":
+                            # Release our failed connection before retrying.
+                            try:
+                                await asyncio.wait_for(client.disconnect(), timeout=10)
+                            finally:
+                                self._client = None
+                            await asyncio.sleep(0.2)
+                        else:
+                            self._client = None
                         continue
                 else:
                     continue
