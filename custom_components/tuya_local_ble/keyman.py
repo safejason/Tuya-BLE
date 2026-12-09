@@ -86,12 +86,7 @@ class HASSTuyaBLEDeviceManager(AbstaractTuyaBLEDeviceManager):
         if self._devicedata == None:
             await self.load_device_config()
 
-        _LOGGER.warning("Lookup address = '%s'", address)
-        _LOGGER.warning("Available keys = %s", list(self._devicedata.keys()))
-
         credentials = self._devicedata.get(address)
-
-        _LOGGER.warning("Credentials = %r", list(self._devicedata.get(address) or []))
 
         if credentials:
             result = TuyaBLEDeviceCredentials(
@@ -106,7 +101,7 @@ class HASSTuyaBLEDeviceManager(AbstaractTuyaBLEDeviceManager):
                 credentials.get(CONF_BLE_UNLOCK_CHECK, ""),
                 credentials.get(CONF_SEC_KEY) or None,
             )
-            _LOGGER.debug("Retrieved: %s", result)
+            _LOGGER.debug("Device credentials loaded")
 
         return result
 
