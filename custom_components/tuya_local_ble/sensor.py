@@ -210,6 +210,9 @@ mapping: dict[str, TuyaBLECategorySensorMapping] = {
     ),
     "jtmspro": TuyaBLECategorySensorMapping(
         products={
+            "s6amdvmm": [  # MOES R2 (BDL-BG-2-US)
+                TuyaBLEBatteryMapping(dp_id=8),
+            ],
             "rlyxv7pe":  # Smart Lock
             [
                 TuyaBLESensorMapping(
