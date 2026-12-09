@@ -235,6 +235,9 @@ devices_database: dict[str, TuyaBLECategoryInfo] = {
     ),
     "jtmspro": TuyaBLECategoryInfo(
         products={
+            "s6amdvmm": TuyaBLEProductInfo(
+                name="MOES R2",
+            ),
             "rlyxv7pe":  # Gimdow device product_id
             TuyaBLEProductInfo(
                 name="A1 PRO MAX",
