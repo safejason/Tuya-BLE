@@ -385,11 +385,7 @@ class TuyaBLEDevice:
         return result
 
     async def pair(self) -> None:
-        """
-        _LOGGER.debug("%s: Sending pairing request: %s",
-            self.address, data.hex()
-        )
-        """
+        """Send the pairing request without logging its contents."""
         await self._send_packet(
             TuyaBLECode.FUN_SENDER_PAIR, self._build_pairing_request()
         )
@@ -1318,7 +1314,7 @@ class TuyaBLEDevice:
                 self.address,
                 id,
                 type.name,
-                value,
+                "[redacted]",
             )
             self._datapoints._update_from_device(
                 id, timestamp, flags, type, value)
@@ -1400,12 +1396,6 @@ class TuyaBLEDevice:
         flags = int.from_bytes(data[5:7], "big")
         datapoints: list[TuyaBLEDataPoint] = []
         for dp_id, dp_type, value in decoded:
-            if dp_id == 71:
-                # DP71 carries the remote-unlock check code and key (the same
-                # bytes as the cloud `ble_unlock_check` status) - never log them.
-                shown = "<%d bytes redacted>" % len(value)
-            else:
-                shown = value
             _LOGGER.debug(
                 "%s: Received FD50 V4 report, seq: 0x%02x, flags: 0x%04x, "
                 "id: %s, type: %s, value: %s",
@@ -1414,7 +1404,7 @@ class TuyaBLEDevice:
                 flags,
                 dp_id,
                 dp_type.name,
-                shown,
+                "[redacted]",
             )
             self._datapoints._update_from_device(
                 dp_id, timestamp, flags, dp_type, value
@@ -1491,7 +1481,7 @@ class TuyaBLEDevice:
                 self.address,
                 id,
                 type.name,
-                value,
+                "[redacted]",
             )
             if self.product_id not in ("hc7n0urm", "y2yaegze", "2ufqcqqi"):
                 self._datapoints._update_from_device(id, time.time(), flags, type, value)
@@ -1621,7 +1611,7 @@ class TuyaBLEDevice:
                         "%s: Received Raykube passive lock-state event, flags: 0x%06x, value: %s",
                         self.address,
                         flags,
-                        value,
+                        "[redacted]",
                     )
                     self._datapoints._update_from_device(
                         118,
@@ -1650,7 +1640,7 @@ class TuyaBLEDevice:
                     "%s: Received Raykube V4 datapoint update, id: %s, type: DT_ENUM: value: %s",
                     self.address,
                     dp_id,
-                    value,
+                    "[redacted]",
                 )
                 self._datapoints._update_from_device(
                     dp_id,
@@ -1679,7 +1669,7 @@ class TuyaBLEDevice:
                         "%s: Received Raykube V4 event datapoint update, id: %s, type: DT_ENUM: value: %s",
                         self.address,
                         dp_id,
-                        value,
+                        "[redacted]",
                     )
                     self._datapoints._update_from_device(
                         dp_id,
@@ -1709,7 +1699,7 @@ class TuyaBLEDevice:
                             self.address,
                             dp_id,
                             dp_type,
-                            value,
+                            "[redacted]",
                         )
                         self._datapoints._update_from_device(
                             dp_id,
@@ -1729,14 +1719,14 @@ class TuyaBLEDevice:
             _LOGGER.debug(
                 "%s: Ignoring unsupported Raykube V4 payload: %s",
                 self.address,
-                data.hex(),
+                "[redacted]",
             )
         else:
             _LOGGER.debug(
                 "%s: Parsed Raykube V4 datapoints from ranges %s in payload: %s",
                 self.address,
                 parsed_ranges,
-                data.hex(),
+                "[redacted]",
             )
 
         self._fire_callbacks(datapoints)
@@ -1763,7 +1753,7 @@ class TuyaBLEDevice:
             _LOGGER.debug(
                 "%s: Ignoring unrecognized ikphogdj V4 payload: %s",
                 self.address,
-                data.hex(),
+                "[redacted]",
             )
             self._fire_callbacks(datapoints)
             return
@@ -1778,7 +1768,7 @@ class TuyaBLEDevice:
                 "%s: Truncated ikphogdj V4 payload for dp %s: %s",
                 self.address,
                 dp_id,
-                data.hex(),
+                "[redacted]",
             )
             self._fire_callbacks(datapoints)
             return
@@ -1810,7 +1800,7 @@ class TuyaBLEDevice:
             self.address,
             dp_id,
             dp_type.name,
-            value,
+            "[redacted]",
         )
         self._datapoints._update_from_device(dp_id, time.time(), 0, dp_type, value)
         datapoints.append(self._datapoints[dp_id])
@@ -1979,7 +1969,7 @@ class TuyaBLEDevice:
                 seq_num,
                 _code,
                 response_to,
-                data.hex(),
+                "[redacted]",
             )
             return
 
@@ -2077,7 +2067,7 @@ class TuyaBLEDevice:
                 self.address,
                 dp.id,
                 dp.type.name,
-                dp.value,
+                "[redacted]",
             )
             data += pack(">BBB", dp.id, int(dp.type.value), len(value))
             data += value
